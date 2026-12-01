@@ -18,4 +18,8 @@
 		<ProjectReference Include="..\AdventOfCode\AdventOfCode.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Using Include="AdventOfCode" />
+	</ItemGroup>
+
 </Project>

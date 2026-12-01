@@ -2,10 +2,8 @@
 
 namespace AdventOfCode
 {
-    public abstract class TDay : TDay<List<string>>
-    {
-        protected TDay(int day) : base(day) { }
-    }
+    public abstract class TDay(int day) : TDay<List<string>>(day)
+    { }
 
     public abstract class TDay<T> : IDay where T : class
     {
