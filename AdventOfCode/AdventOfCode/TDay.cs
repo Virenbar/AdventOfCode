@@ -66,6 +66,10 @@ namespace AdventOfCode
             {
                 Input = (T)(object)TryRead(InputPath(type)).SplitToList();
             }
+            else if (typeof(T) == typeof(List<int>))
+            {
+                Input = (T)(object)TryRead(InputPath(type)).SplitToList().ToIntList();
+            }
         }
 
         private Result SolvePart(Func<T, long> Part)

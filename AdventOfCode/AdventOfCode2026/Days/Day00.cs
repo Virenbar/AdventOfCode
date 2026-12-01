@@ -1,6 +1,4 @@
-﻿using AdventOfCode;
-
-namespace AdventOfCode2026.Days
+﻿namespace AdventOfCode2026.Days
 {
     public class Day00 : TDay
     {
