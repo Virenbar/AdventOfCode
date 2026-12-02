@@ -1,9 +1,7 @@
 ﻿namespace AdventOfCode2026.Days
 {
-    public class Day00 : TDay
+    public class Day00() : TDay(0)
     {
-        public Day00() : base(0) { }
-
         protected override long TestOneResult => 0;
         protected override long TestTwoResult => 0;
 

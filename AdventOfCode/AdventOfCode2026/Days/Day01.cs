@@ -2,10 +2,8 @@
 
 namespace AdventOfCode2026.Days
 {
-    public partial class Day01 : TDay<List<int>>
+    public partial class Day01() : TDay<List<int>>(1)
     {
-        public Day01() : base(1) { }
-
         protected override long TestOneResult => 186276;
         protected override long TestTwoResult => 193050;
 

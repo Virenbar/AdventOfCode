@@ -5,14 +5,11 @@ namespace AdventOfCode
     public abstract class TDay(int day) : TDay<List<string>>(day)
     { }
 
-    public abstract class TDay<T> : IDay where T : class
+    public abstract class TDay<T>(int day) : IDay where T : class
     {
         protected T Input;
         private readonly Stopwatch SW = new();
-
-        protected TDay(int day) => Day = day;
-
-        public int Day { get; private set; }
+        public int Day { get; private set; } = day;
         protected virtual bool AlternativeTestTwo => false;
         protected abstract long TestOneResult { get; }
         protected abstract long TestTwoResult { get; }
