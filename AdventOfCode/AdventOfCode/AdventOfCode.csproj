@@ -7,5 +7,9 @@
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/Virenbar/AdventOfCode</RepositoryUrl>
 	</PropertyGroup>
-
+	
+	<ItemGroup>
+		<Using Include="AdventOfCode.Extensions" />
+	</ItemGroup>
+	
 </Project>

@@ -19,7 +19,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Using Include="AdventOfCode" />
+		<Using Include="AdventOfCode" />
+		<Using Include="AdventOfCode.Extensions" />
 	</ItemGroup>
 
 </Project>
