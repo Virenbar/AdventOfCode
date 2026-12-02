@@ -6,7 +6,7 @@ namespace AdventOfCode2026
     {
         private static void Main()
         {
-            IDay Day = new Day01();
+            IDay Day = new Day02();
             var (PartOne, PartTwo) = Day.Solve();
             Console.WriteLine(PartOne);
             Console.WriteLine(PartTwo);
