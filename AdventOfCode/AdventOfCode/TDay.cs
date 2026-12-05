@@ -1,20 +1,15 @@
 ﻿using System.Diagnostics;
 
-namespace AdventOfCode2025.Days
+namespace AdventOfCode
 {
-    public abstract class TDay : TDay<List<string>>
-    {
-        protected TDay(int day) : base(day) { }
-    }
+    public abstract class TDay(int day) : TDay<List<string>>(day)
+    { }
 
-    public abstract class TDay<T> : IDay where T : class
+    public abstract class TDay<T>(int day) : IDay where T : class
     {
         protected T Input;
         private readonly Stopwatch SW = new();
-
-        protected TDay(int day) => Day = day;
-
-        public int Day { get; private set; }
+        public int Day { get; private set; } = day;
         protected virtual bool AlternativeTestTwo => false;
         protected abstract long TestOneResult { get; }
         protected abstract long TestTwoResult { get; }
@@ -68,6 +63,10 @@ namespace AdventOfCode2025.Days
             {
                 Input = (T)(object)TryRead(InputPath(type)).SplitToList();
             }
+            else if (typeof(T) == typeof(List<int>))
+            {
+                Input = (T)(object)TryRead(InputPath(type)).SplitToList().ToIntList();
+            }
         }
 
         private Result SolvePart(Func<T, long> Part)
@@ -86,7 +85,7 @@ namespace AdventOfCode2025.Days
         }
     }
 
-    internal record struct Result(string Answer, TimeSpan Time)
+    public record struct Result(string Answer, TimeSpan Time)
     {
         public override readonly string ToString() => $"{Answer} ({Time})";
     }

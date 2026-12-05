@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net7.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<LangVersion>latest</LangVersion>
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/Virenbar/AdventOfCode</RepositoryUrl>
+	</PropertyGroup>
+	
+	<ItemGroup>
+		<Using Include="AdventOfCode.Extensions" />
+	</ItemGroup>
+	
+</Project>

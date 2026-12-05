@@ -5,6 +5,10 @@ VisualStudioVersion = 17.6.33829.357
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode2025", "AdventOfCode2025\AdventOfCode2025.csproj", "{67EBF9A8-ABDB-4832-9647-63D9280817B7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode2026", "AdventOfCode2026\AdventOfCode2026.csproj", "{AED43CB1-30D4-4CC2-9887-7FCA5E40BD5C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode", "AdventOfCode\AdventOfCode.csproj", "{027C9333-23EF-4AC0-903C-4E017704E824}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +19,14 @@ Global
 		{67EBF9A8-ABDB-4832-9647-63D9280817B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{67EBF9A8-ABDB-4832-9647-63D9280817B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{67EBF9A8-ABDB-4832-9647-63D9280817B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AED43CB1-30D4-4CC2-9887-7FCA5E40BD5C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AED43CB1-30D4-4CC2-9887-7FCA5E40BD5C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AED43CB1-30D4-4CC2-9887-7FCA5E40BD5C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AED43CB1-30D4-4CC2-9887-7FCA5E40BD5C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{027C9333-23EF-4AC0-903C-4E017704E824}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{027C9333-23EF-4AC0-903C-4E017704E824}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{027C9333-23EF-4AC0-903C-4E017704E824}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{027C9333-23EF-4AC0-903C-4E017704E824}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
