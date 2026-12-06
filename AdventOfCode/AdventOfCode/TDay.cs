@@ -1,30 +1,28 @@
 ﻿using System.Diagnostics;
 
-namespace AdventOfCode2025.Days
+namespace AdventOfCode
 {
-    public abstract class TDay : TDay<List<string>>
-    {
-        protected TDay(int day) : base(day) { }
-    }
+    public abstract class TDay(int day) : TDay<List<string>, long>(day)
+    { }
 
-    public abstract class TDay<T> : IDay where T : class
+    public abstract class TDay<I>(int day) : TDay<I, long>(day)
+    { }
+
+    public abstract class TDay<I, O>(int day) : IDay
     {
-        protected T Input;
+        protected I Input;
         private readonly Stopwatch SW = new();
-
-        protected TDay(int day) => Day = day;
-
-        public int Day { get; private set; }
+        public int Day { get; private set; } = day;
         protected virtual bool AlternativeTestTwo => false;
-        protected abstract long TestOneResult { get; }
-        protected abstract long TestTwoResult { get; }
+        protected abstract O TestOneResult { get; }
+        protected abstract O TestTwoResult { get; }
 
         public (string PartOne, string PartTwo) Solve()
         {
             LoadInput(InputType.Test);
-            var T1 = CalculatePartOne(Input) == TestOneResult;
+            var T1 = TestOneResult is null || CalculatePartOne(Input).Equals(TestOneResult);
             if (AlternativeTestTwo) { LoadInput(InputType.TestA); }
-            var T2 = CalculatePartTwo(Input) == TestTwoResult;
+            var T2 = TestTwoResult is null || CalculatePartTwo(Input).Equals(TestTwoResult);
             if (!(T1 && T2))
             {
                 var P1 = T1 ? "passed" : "failed";
@@ -37,9 +35,9 @@ namespace AdventOfCode2025.Days
             return ($"Part One: {A1}", $"Part Two: {A2}");
         }
 
-        protected abstract long CalculatePartOne(T input);
+        protected abstract O CalculatePartOne(I input);
 
-        protected abstract long CalculatePartTwo(T input);
+        protected abstract O CalculatePartTwo(I input);
 
         private static string TryRead(string FilePath)
         {
@@ -60,17 +58,21 @@ namespace AdventOfCode2025.Days
 
         private void LoadInput(InputType type)
         {
-            if (typeof(T) == typeof(string))
+            if (typeof(I) == typeof(string))
             {
-                Input = (T)(object)TryRead(InputPath(type));
+                Input = (I)(object)TryRead(InputPath(type));
             }
-            else if (typeof(T) == typeof(List<string>))
+            else if (typeof(I) == typeof(List<string>))
             {
-                Input = (T)(object)TryRead(InputPath(type)).SplitToList();
+                Input = (I)(object)TryRead(InputPath(type)).SplitToList();
+            }
+            else if (typeof(I) == typeof(List<int>))
+            {
+                Input = (I)(object)TryRead(InputPath(type)).SplitToList().ToIntList();
             }
         }
 
-        private Result SolvePart(Func<T, long> Part)
+        private Result SolvePart(Func<I, O> Part)
         {
             SW.Restart();
             var answer = Part(Input).ToString();
@@ -86,7 +88,7 @@ namespace AdventOfCode2025.Days
         }
     }
 
-    internal record struct Result(string Answer, TimeSpan Time)
+    public record struct Result(string Answer, TimeSpan Time)
     {
         public override readonly string ToString() => $"{Answer} ({Time})";
     }

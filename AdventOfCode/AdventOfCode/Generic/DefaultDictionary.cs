@@ -1,6 +1,6 @@
-﻿namespace AdventOfCode2025.Generic
+﻿namespace AdventOfCode.Generic
 {
-    internal class DefaultDictionary<TKey, TValue> : Dictionary<TKey, TValue> where TValue : struct
+    public class DefaultDictionary<TKey, TValue> : Dictionary<TKey, TValue> where TValue : struct
     {
         private readonly TValue Default = default;
 

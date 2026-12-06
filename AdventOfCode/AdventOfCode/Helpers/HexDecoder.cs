@@ -1,6 +1,6 @@
-﻿namespace AdventOfCode2025.Helpers
+﻿namespace AdventOfCode.Helpers
 {
-    internal static class HexDecoder
+    public static class HexDecoder
     {
         private static readonly Dictionary<char, string> Hex = new()
         {
