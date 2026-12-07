@@ -4,7 +4,10 @@ namespace AdventOfCode
 {
     public abstract class TDay(int day) : TDay<List<string>, long>(day)
     { }
-
+    public abstract class StringDay(int day) : TDay<List<string>, string>(day)
+    { }
+    public abstract class StringDay<I>(int day) : TDay<I, string>(day)
+    { }
     public abstract class TDay<I>(int day) : TDay<I, long>(day)
     { }
 
