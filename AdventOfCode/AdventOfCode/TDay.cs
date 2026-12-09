@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using AdventOfCode.Interfaces;
 
 namespace AdventOfCode
 {

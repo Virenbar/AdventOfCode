@@ -1,4 +1,5 @@
-﻿using AdventOfCode2025.Days;
+﻿using AdventOfCode.Interfaces;
+using AdventOfCode2025.Days;
 
 namespace AdventOfCode2025
 {
